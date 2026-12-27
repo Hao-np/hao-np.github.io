@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN" theme="day">
+<head>
+  <!-- ===== 基础元信息 ===== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Haoの主页</title>
+  <meta name="description" content="Hao的个人主页，全栈开发工程师，TuneFree音乐播放器作者。热爱编程与技术创新，擅长Vue3、Node.js、PHP等技术栈。">
+  <meta name="keywords" content="Haonp, 全栈开发, Vue3, Node.js, PHP, Electron, TuneFree">
+  <meta name="author" content="Haonp">
+  <link rel="canonical" href="https://haonp.top">
+
+  <!-- ===== 图标与 Apple 桌面模式适配 ===== -->
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon.ico">
+  <meta name="apple-mobile-web-app-title" content="Hao">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+
+  <!-- ===== 外部字体与图标资源（预连接以缩短首屏加载时间） ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.staticfile.org">
+  <link rel="stylesheet" href="https://cdn.staticfile.org/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+
+  <!-- ===== 站点样式 ===== -->
+  <link rel="stylesheet" href="./css/style.css">
+
+  <!--
+    主题闪烁防护：在样式表加载后、页面渲染前同步已保存的主题。
+    与 js/fab-button.js 中的主题初始化保持一致，避免深色模式用户看到白屏闪烁。
+  -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('theme', saved || (prefersDark ? 'night' : 'day'));
+      } catch (e) {
+        document.documentElement.setAttribute('theme', 'day');
+      }
+    })();
+  </script>
+</head>
+
+<body>
+  <!-- 键盘用户可快速跳过导航，直达正文 -->
+  <a class="skip-link" href="#main-content">跳转到正文</a>
+
+  <!-- ======================================================================
+       主导航：高亮状态由 js/script.js 根据滚动位置同步
+       ====================================================================== -->
+  <nav aria-label="主导航">
+    <ul>
+      <li><a href="#home" class="active" aria-current="page">首页</a></li>
+      <li><a href="#about">关于</a></li>
+      <li><a href="#awards">荣誉</a></li>
+      <li><a href="#projects">项目</a></li>
+    </ul>
+  </nav>
+
+  <main id="main-content" class="content">
+    <!-- ====================================================================
+         首页（Hero）：头像、问候语、身份标签、打字机与快捷入口
+         ==================================================================== -->
+    <section id="home" class="section hero-section" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <div class="hero-profile">
+          <!-- 头像外链禁用 referrer，避免部分图床防盗链导致加载失败 -->
+          <div class="hero-avatar-wrapper">
+            <img
+              class="hero-avatar"
+              src="https://q.qlogo.cn/headimg_dl?dst_uin=1902119341&spec=640&img_type=jpg"
+              alt="Hao 的头像"
+              width="180"
+              height="180"
+              referrerpolicy="no-referrer"
+              decoding="async"
+            >
+            <div class="hero-avatar-glow" aria-hidden="true"></div>
+          </div>
+
+          <div class="hero-text">
+            <div class="hero-title">
+              <span class="emoji-wrapper" aria-hidden="true"><span class="wave-emoji">👋</span></span>
+              <!-- data-text 供 CSS 伪元素绘制标题背后的模糊光晕 -->
+              <h1 id="hero-title" data-text="Hao">Hao</h1>
+            </div>
+
+            <div class="hero-description">
+              <p class="subtitle">代码，改变世界!</p>
+              <ul class="role-tags" aria-label="个人身份">
+                <li class="role-tag"><i class="fas fa-code" aria-hidden="true"></i>全栈开发</li>
+                <li class="role-tag"><i class="fas fa-graduation-cap" aria-hidden="true"></i>在校学生</li>
+                <li class="role-tag"><i class="fas fa-laptop-code" aria-hidden="true"></i>开源作者</li>
+              </ul>
+            </div>
+
+            <!-- 打字机文本由 js/script.js 定时更新，aria-live 保持礼貌播报 -->
+            <div class="typing-container" aria-live="polite">
+              <span class="typing-prefix">热爱</span>
+              <span class="typing-text"><span class="typed">编程</span></span>
+            </div>
+
+            <div class="hero-links">
+              <a href="#projects" class="hero-link primary" style="border-radius: 100px;">
+                <i class="fas fa-rocket" aria-hidden="true"></i>查看项目
+              </a>
+              <a href="https://haonp.top" class="hero-link secondary" rel="noopener noreferrer" style="border-radius: 100px;">
+                <!--<i class="fas fa-book-open" aria-hidden="true"></i>-->
+                <i class="fa-solid fa-blog"></i>Blog博客
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         关于我：个人简介、联系方式与 MBTI 性格卡片
+         ==================================================================== -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="card">
+        <h2 id="about-title">关于我</h2>
+
+        <div class="about-content">
+          <div class="about-main">
+            <div class="about-info">
+              <div class="about-section">
+                <h3>个人简介</h3>
+                <p>你好！我是<strong>Hao</strong>，目前是一名学生。</p>
+                <blockquote>无限进步</blockquote>
+                <p>热爱编程，喜欢数码。什么都会点，也可以说什么都不会😅</p>
+              </div>
+
+              <div class="about-section">
+                <h3>关于本站</h3>
+                <p>
+                  本站是二改 <a class="inline-link" href="https://www.sayqz.com/" target="_blank" rel="noopener noreferrer">青旨</a>
+                  的开源主页，为什么用呢？是因为这个主页正好符合我胃口(主要是我懒，不想重复造轮子😋)
+                </p>
+              </div>
+
+              <!-- 联系方式：QQ 仅作展示，避免点击跳转到无关站点 -->
+              <div class="about-contact">
+                <h3>联系方式</h3>
+                <div class="contact-grid">
+                  <div class="contact-link">
+                    <i class="fa-brands fa-qq" aria-hidden="true"></i>
+                    <span>1902119341</span>
+                  </div>
+                  <a href="mailto:1902119341@qq.com" class="contact-link">
+                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                    <span>1902119341@qq.com</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <aside class="personality-section" aria-labelledby="personality-title">
+              <div class="personality-title" id="personality-title">性格</div>
+              <div class="personality-name">建筑师</div>
+              <div class="personality-subtitle">INTJ-A</div>
+              <p class="personality-description">
+                在 <a class="inline-link" href="https://www.16personalities.com/ch" target="_blank" rel="noopener noreferrer">16personalities</a>
+                了解更多关于 建筑师
+              </p>
+              <img
+                src="./imgs/intj-badge.svg"
+                alt="INTJ 建筑师徽章"
+                class="personality-image"
+                width="110"
+                height="110"
+                loading="lazy"
+                decoding="async"
+              >
+              <ul class="personality-grid">
+                <li class="personality-item">
+                  <span class="trait" aria-hidden="true">I</span>
+                  <h4>内向</h4>
+                  <p>善于独立思考，专注于内心世界</p>
+                </li>
+                <li class="personality-item">
+                  <span class="trait" aria-hidden="true">N</span>
+                  <h4>直觉</h4>
+                  <p>关注可能性，善于发现规律和联系</p>
+                </li>
+                <li class="personality-item">
+                  <span class="trait" aria-hidden="true">T</span>
+                  <h4>思维</h4>
+                  <p>重视逻辑和客观分析</p>
+                </li>
+                <li class="personality-item">
+                  <span class="trait" aria-hidden="true">J</span>
+                  <h4>判断</h4>
+                  <p>追求计划和组织，注重效率</p>
+                </li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         荣誉奖项
+         ==================================================================== -->
+    <section id="awards" class="section" aria-labelledby="awards-title">
+      <div class="card">
+        <h2 id="awards-title">荣誉奖项</h2>
+        <div class="awards-grid">
+          <article class="award-item">
+            <i class="fas fa-trophy" aria-hidden="true"></i>
+            <div class="award-content">
+              <h4>NP奖</h4>
+              <p>NP NP NP</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         所有项目：双列瀑布流（窄屏自动切换为单列）
+         ==================================================================== -->
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <div class="card">
+        <h2 id="projects-title">所有项目</h2>
+
+        <article class="project-card">
+          <img
+            src="./imgs/nprepo.png"
+            alt="NP REPO 项目预览"
+            class="project-image"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="project-content">
+            <h3>NP REPO</h3>
+            <p>🐮🍺源~苹果越狱源和一些越狱工具</p>
+            <ul class="project-tech" aria-label="技术栈">
+              <li><i class="fa-brands fa-apple" aria-hidden="true"></i> iOS</li>
+              <li><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> iPhone</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://repo.haonp.top" target="_blank" rel="noopener noreferrer">
+                <i class="fas fa-globe" aria-hidden="true"></i> 官网
+              </a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="project-card">
+          <div class="project-content">
+            <h3>工具</h3>
+            <p>搭建的一些Tool站</p>
+            <div class="project-links">
+              <a href="https://apple.haonp.top/Tools/iPAVersion.html" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i> iPA最低系统检测</a>
+              <a href="https://bili.haonp.top" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i> Bili等级计算器</a>
+              <a href="https://festival.haonp.top" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i> 节日倒计时</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-content">
+            <h3>小破站</h3>
+            <p>搭建的一些小破站</p>
+            <div class="project-links">
+              <a href="https://cnmb.qzz.io" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i> 苹果标签恶搞</a>
+              <!--<a href="https://18.oioio.top" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i> 🔞禁-励志</a>-->
+              <a href="https://by91.qzz.io" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i> by91</a>
+              <a href="https://yh.haonp.top" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i> 烟花模拟器</a>
+              <a href="https://hcf.haonp.top" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i> hcf设备检测</a>
+              <a href="https://nbapp.haonp.top" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i> 安卓XP模块</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       悬浮操作按钮（FAB）
+       扩展新功能：添加 .fab 与 data-fab-action="xxx"，并在 js/fab-button.js 注册同名动作
+       ====================================================================== -->
+  <button class="fab back-to-top" type="button" data-fab-action="top" aria-label="返回顶部">
+    <span class="fab-icon" aria-hidden="true">↑</span>
+  </button>
+
+  <button class="fab theme-toggle" type="button" data-fab-action="theme" aria-label="切换主题" aria-pressed="false">
+    <i class="fa-solid fa-sun fab-icon" id="theme-icon" aria-hidden="true"></i>
+  </button>
+
+  <!-- ======================================================================
+       页脚：波浪装饰、站点标识、计时器与备案信息
+       ====================================================================== -->
+  <footer>
+    <!-- 三层视差波浪，纯装饰不参与无障碍树 -->
+    <div class="footer-waves" aria-hidden="true">
+      <svg class="waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28" preserveAspectRatio="none">
+        <defs>
+          <path id="wave-path" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"></path>
+        </defs>
+        <g class="wave-parallax">
+          <use href="#wave-path" x="50" y="3" fill="rgba(52, 152, 219, 0.1)"></use>
+        </g>
+        <g class="wave-parallax" opacity="0.5">
+          <use href="#wave-path" x="50" y="0" fill="rgba(46, 204, 113, 0.1)"></use>
+        </g>
+        <g class="wave-parallax" opacity="0.3">
+          <use href="#wave-path" x="50" y="6" fill="rgba(155, 89, 182, 0.1)"></use>
+        </g>
+      </svg>
+    </div>
+
+    <div class="footer-content">
+      <div class="footer-divider" aria-hidden="true"></div>
+      <div class="footer-main">
+        <div class="footer-info">
+          <div class="footer-logo">
+            <span class="logo-text">Haonp</span>
+            <span class="logo-dot" aria-hidden="true"></span>
+            <span class="logo-text">Top</span>
+          </div>
+          <p class="footer-copyright">Copyright © 2027 <a class="inline-link" href="https://haonp.top">Hao.</a></p>
+        </div>
+
+        <div class="footer-links">
+          <!-- 站点已运行时间，由 js/script.js 每秒刷新 -->
+          <a class="footer-link" id="timer" aria-label="站点运行时间">
+            <i class="fa-regular fa-clock" aria-hidden="true"></i>
+            <span>
+              <span id="days">0</span>天
+              <span id="hours">0</span>时
+              <span id="minutes">0</span>分
+              <span id="seconds">0</span>秒
+            </span>
+          </a>
+          <a href="https://icp.gov.moe/?keyword=20255155" target="_blank" rel="noopener noreferrer" class="footer-link">
+            <img src="https://icp.gov.moe/images/ico64.png" alt="萌 ICP 备案图标" width="16" height="16" loading="lazy">
+            <span>萌ICP备20255155号</span>
+          </a>
+          <a href="https://github.com/Hao-np/myhome.github.io" target="_blank" rel="noopener noreferrer" class="footer-link">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+            <span>GitHub 提供搭建支持</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 交互脚本：script.js 负责导航/打字机/计时器，fab-button.js 负责悬浮按钮 -->
+  <script src="./js/script.js" defer></script>
+  <script src="./js/fab-button.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="INTJ 建筑师徽章">
+  <defs>
+    <linearGradient id="badge-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3498db"/>
+      <stop offset="55%" stop-color="#5b7fd6"/>
+      <stop offset="100%" stop-color="#9b59b6"/>
+    </linearGradient>
+    <linearGradient id="badge-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.05"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 圆形徽章底色与双层描边 -->
+  <circle cx="90" cy="90" r="84" fill="url(#badge-bg)" opacity="0.14"/>
+  <circle cx="90" cy="90" r="72" fill="none" stroke="url(#badge-line)" stroke-width="1.5"/>
+  <circle cx="90" cy="90" r="60" fill="none" stroke="#3498db" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 5"/>
+
+  <!-- 建筑师意象：几何网格线与四角节点 -->
+  <g stroke="#3498db" stroke-opacity="0.35" stroke-width="1">
+    <line x1="90" y1="18" x2="90" y2="162"/>
+    <line x1="18" y1="90" x2="162" y2="90"/>
+    <line x1="39" y1="39" x2="141" y2="141"/>
+    <line x1="141" y1="39" x2="39" y2="141"/>
+  </g>
+  <g fill="#ffffff" fill-opacity="0.85">
+    <circle cx="90" cy="30" r="2.5"/>
+    <circle cx="150" cy="90" r="2.5"/>
+    <circle cx="90" cy="150" r="2.5"/>
+    <circle cx="30" cy="90" r="2.5"/>
+  </g>
+
+  <!-- 中央字母与副标题 -->
+  <rect x="44" y="66" width="92" height="48" rx="14" fill="#3498db" fill-opacity="0.92"/>
+  <text x="90" y="99" text-anchor="middle" font-family="'SF Mono', Monaco, Consolas, monospace"
+        font-size="30" font-weight="700" letter-spacing="3" fill="#ffffff">INTJ</text>
+  <text x="90" y="134" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif"
+        font-size="10" font-weight="600" letter-spacing="2.4" fill="#3498db">ARCHITECT</text>
+</svg>
