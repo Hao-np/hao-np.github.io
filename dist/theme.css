@@ -1,0 +1,643 @@
+/* ==========================================================================
+   公共主题样式（Hao 系列站点共享）
+   --------------------------------------------------------------------------
+   发布地址：https://haonp.top/shared/theme.css
+   包含：设计令牌、基础重置、背景纹理与通用动画、导航栏、通用容器、
+        悬浮操作按钮（FAB）、页脚、无障碍与公共响应式适配。
+   各站点在引入本文件后再引入自己的 style.css，即可覆盖变量或追加页面样式。
+   ========================================================================== */
+/* ==========================================================================
+   01. 设计令牌
+   将颜色、圆角、阴影、动效与层级集中管理；主题切换只需覆盖语义变量。
+   ========================================================================== */
+:root {
+  /* 品牌色与固定强调色 */
+  --accent: #3498db;
+  --accent-rgb: 52, 152, 219;
+  --accent-hover: #2980b9;
+  --color-success: #2ecc71;
+  --color-purple: #9b59b6;
+  --color-gold: #f1c40f;
+
+  /* 表面与文字（浅色主题默认值） */
+  --bg-primary: #f1f3f5;
+  --bg-elevated: #ffffff;
+  --surface-card: rgba(255, 255, 255, 0.92);
+  --surface-subtle: #f1f3f5;
+  --surface-nav: rgba(255, 255, 255, 0.72);
+  --surface-chip: rgba(var(--accent-rgb), 0.1);
+  --surface-chip-hover: rgba(var(--accent-rgb), 0.18);
+  --surface-footer: rgba(255, 255, 255, 0.92);
+  --surface-icon-badge: #f1f3f5;
+
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --border-color: rgba(17, 17, 17, 0.1);
+  --hover-color: rgba(var(--accent-rgb), 0.1);
+  --shadow-nav: rgba(17, 17, 17, 0.05);
+  --nav-border: rgba(255, 255, 255, 0.1);
+
+  /* 背景点阵：用 RGB 三元组 + 独立透明度，便于深色主题复用同一套渐变 */
+  --dot-rgb: 0, 0, 0;
+  --dot-alpha-fine: 0.15;
+  --dot-alpha-soft: 0.1;
+  --dot-alpha-deep: 0.5;
+
+  /* 页脚顶部分隔条：浅色下低调，深色下突出品牌色 */
+  --footer-divider-color: rgba(17, 17, 17, 0.08);
+
+  /* 字体栈 */
+  --font-primary: 'ZCOOL KuaiLe', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'SF Mono', Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+
+  /* 圆角、间距与阴影 */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow-fab: 0 4px 14px rgba(0, 0, 0, 0.22);
+  --shadow-lift: 0 8px 24px rgba(var(--accent-rgb), 0.16);
+
+  /* 动效与层级 */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 0.2s;
+  --duration-base: 0.3s;
+  --z-nav: 1000;
+  --z-fab: 9999;
+}
+
+/* 深色主题：仅覆盖与表面/文字相关的语义令牌 */
+[theme="night"] {
+  color-scheme: dark;
+  --bg-primary: #000000;
+  --bg-elevated: #111111;
+  --surface-card: rgba(17, 17, 17, 0.75);
+  --surface-subtle: rgba(255, 255, 255, 0.05);
+  --surface-nav: rgba(17, 17, 17, 0.55);
+  --surface-chip: rgba(var(--accent-rgb), 0.14);
+  --surface-chip-hover: rgba(var(--accent-rgb), 0.24);
+  --surface-footer: rgba(17, 17, 17, 0.8);
+  --surface-icon-badge: rgba(255, 255, 255, 0.06);
+
+  --text-primary: #ffffff;
+  --text-secondary: #a3aab5;
+  --border-color: rgba(255, 255, 255, 0.12);
+  --shadow-nav: rgba(255, 255, 255, 0.06);
+  --nav-border: rgba(255, 255, 255, 0.08);
+
+  --dot-rgb: 255, 255, 255;
+  --dot-alpha-fine: 0.15;
+  --dot-alpha-soft: 0.1;
+  --dot-alpha-deep: 0.45;
+
+  --footer-divider-color: var(--accent);
+}
+/* ==========================================================================
+   02. 基础重置与全局排版
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* 为固定导航栏预留锚点滚动空间 */
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--bg-primary);
+  /* 三层错位点阵构成纸张/星空质感 */
+  background-image:
+    radial-gradient(1px 1px at 50% 50%, rgba(var(--dot-rgb), var(--dot-alpha-fine)) 0%, transparent 100%),
+    radial-gradient(2px 2px at 25% 25%, rgba(var(--dot-rgb), var(--dot-alpha-soft)) 0%, transparent 100%),
+    radial-gradient(2px 2px at 75% 75%, rgba(var(--dot-rgb), var(--dot-alpha-soft)) 0%, transparent 100%);
+  background-size: 50px 50px, 100px 100px, 150px 150px;
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  overflow-x: hidden;
+  transition: background-color var(--duration-base) ease, color var(--duration-base) ease;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+/* 正文内嵌链接：统一颜色与下划线反馈 */
+.inline-link {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--duration-base) ease;
+}
+
+.inline-link:hover {
+  border-bottom-color: currentColor;
+}
+/* ==========================================================================
+   03. 背景纹理与通用动画
+   ========================================================================== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, rgba(var(--dot-rgb), var(--dot-alpha-deep)) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 40%, rgba(var(--dot-rgb), var(--dot-alpha-deep)) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 40% 60%, rgba(var(--dot-rgb), var(--dot-alpha-deep)) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 60% 80%, rgba(var(--dot-rgb), var(--dot-alpha-deep)) 0%, transparent 100%);
+  background-size: 250px 250px, 200px 200px, 150px 150px, 300px 300px;
+  animation: starfield 60s linear infinite;
+  z-index: 0;
+}
+
+/* 让所有内容位于装饰性点阵之上 */
+nav,
+.content,
+footer,
+.fab {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes starfield {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100%); }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes morphing {
+  0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+  25% { border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%; }
+  50% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+  75% { border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  30% { transform: rotate(14deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@keyframes shine {
+  from { background-position: 0% center; }
+  to { background-position: 200% center; }
+}
+
+@keyframes line-shine {
+  0%, 100% { transform: scaleX(0); opacity: 0; }
+  50% { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes wave-move {
+  0%, 100% { transform: translate3d(-90px, 0, 0); }
+  50% { transform: translate3d(85px, 0, 0); }
+}
+/* ==========================================================================
+   04. 导航栏
+   ========================================================================== */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: var(--z-nav);
+  padding: 1rem;
+  background: var(--surface-nav);
+  border-bottom: 1px solid var(--nav-border);
+  box-shadow: 0 5px 15px var(--shadow-nav);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--font-heading);
+  letter-spacing: 1px;
+  transition: background-color var(--duration-base) var(--ease-standard);
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+nav ul li a {
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--duration-base) var(--ease-standard),
+              transform var(--duration-base) var(--ease-standard);
+}
+
+/* 底部滑动高亮条：由 .active 控制宽度，与 js/script.js 的滚动监听同步 */
+nav ul li a::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  transform: translateX(-50%);
+  transition: width var(--duration-base) ease;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+nav ul li a:hover::before,
+nav ul li a.active::before {
+  width: 80%;
+}
+/* ==========================================================================
+   05. 通用卡片与页面容器
+   ========================================================================== */
+.content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.section {
+  padding: 2rem 1rem;
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.card {
+  position: relative;
+  padding: 1.5rem 1rem;
+  margin-bottom: 2rem;
+}
+
+.card h2 {
+  display: inline-block;
+  position: relative;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: var(--text-primary);
+}
+
+.card h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: 100%;
+  height: 2px;
+  background: var(--border-color);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--duration-base) ease;
+}
+
+.card:hover h2::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+/* ==========================================================================
+   06. 悬浮操作按钮（FAB）
+   通过 --fab-index 控制垂直排列，新增按钮无需依赖 DOM 顺序或 nth-of-type。
+   ========================================================================== */
+.fab {
+  --fab-size: 50px;
+  --fab-index: 0;
+  position: fixed;
+  right: 15px;
+  bottom: calc(15px + var(--fab-index) * (var(--fab-size) + 12px));
+  z-index: var(--z-fab);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--fab-size);
+  height: var(--fab-size);
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: var(--shadow-fab);
+  transition: transform var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.fab:hover {
+  transform: scale(1.08);
+  background: var(--accent-hover);
+}
+
+.fab:active {
+  transform: scale(0.96);
+}
+
+.fab:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* 图标为 SVG 路径，避免文本图标样式破坏 SVG 渲染 */
+.fab-icon { display: block; }
+.fab svg { width: 22px; height: 22px; }
+
+.back-to-top { --fab-index: 0; }
+.theme-toggle { --fab-index: 1; }
+/* ==========================================================================
+   07. 页脚
+   isolation: isolate 建立独立层叠上下文，确保波浪装饰位于内容之下且不被背景吞没。
+   ========================================================================== */
+footer {
+  position: relative;
+  isolation: isolate;
+  margin-top: 4rem;
+  overflow: hidden;
+}
+
+.footer-waves {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  z-index: 0;
+  transform: translateY(-99%);
+  pointer-events: none;
+}
+
+.waves {
+  position: relative;
+  width: 100%;
+  height: 100px;
+  margin-bottom: -7px;
+}
+
+.wave-parallax {
+  animation: wave-move 15s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+}
+
+.wave-parallax:nth-child(2) { animation-delay: -2s; animation-duration: 17s; }
+.wave-parallax:nth-child(3) { animation-delay: -4s; animation-duration: 20s; }
+
+.footer-content {
+  position: relative;
+  z-index: 1;
+  padding: 2rem 1rem;
+  background: var(--surface-footer);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* 顶部分隔条：替代原版无效的 rgba(--footer-div-background) 写法 */
+.footer-divider {
+  height: 3px;
+  margin-bottom: 1.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--footer-divider-color);
+}
+
+.footer-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.footer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-text {
+  font-size: 1.8rem;
+  font-weight: 700;
+  background: linear-gradient(120deg,
+    var(--text-primary) 0%,
+    var(--accent) 50%,
+    var(--color-success) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 8s linear infinite;
+}
+
+.logo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.footer-copyright {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-link {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: transform var(--duration-base) ease, border-color var(--duration-base) ease;
+}
+
+.footer-link:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.footer-link i {
+  color: var(--accent);
+}
+
+.footer-link img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  transition: transform var(--duration-base) ease;
+}
+
+.footer-link:hover img {
+  transform: scale(1.1);
+}
+/* ==========================================================================
+   08. 可访问性与动效偏好
+   ========================================================================== */
+
+/* 隐藏的跳转链接：键盘聚焦时显现 */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: calc(var(--z-fab) + 1);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #ffffff;
+  text-decoration: none;
+  transition: top var(--duration-fast) ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* 统一的键盘焦点样式 */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track {
+  background: rgba(17, 17, 17, 0.2);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--accent-rgb), 0.35);
+  border-radius: 5px;
+  transition: background-color var(--duration-base) ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--accent-rgb), 0.6);
+}
+
+/* 尊重系统「减少动态效果」设置：关闭装饰动画与平滑滚动 */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* ==========================================================================
+   09. 公共响应式适配
+   ========================================================================== */
+@media (max-width: 1280px) {
+  .content { max-width: 1000px; }
+}
+
+@media (max-width: 768px) {
+  nav ul { gap: 0.75rem; }
+  nav ul li a { padding: 0.45rem 0.75rem; font-size: 0.9rem; }
+
+  .content { max-width: 92%; padding: 1rem 0; }
+  .section { padding: 1.5rem 0; }
+  .card h2 { font-size: 1.75rem; margin-bottom: 1.5rem; }
+
+  .footer-main { flex-direction: column; text-align: center; gap: 1.5rem; }
+  .footer-info { align-items: center; }
+  .footer-links { justify-content: center; }
+  .footer-waves, .waves { height: 70px; }
+}
+
+@media (max-width: 480px) {
+  nav { padding: 0.75rem 0.5rem; }
+  nav ul { gap: 0.25rem; }
+  nav ul li a { padding: 0.35rem 0.5rem; font-size: 0.82rem; letter-spacing: 0; }
+
+  .content { max-width: 95%; }
+  .card { padding: 1rem 0.5rem; }
+  .card h2 { font-size: 1.5rem; }
+
+  .footer-waves, .waves { height: 60px; }
+  .logo-text { font-size: 1.5rem; }
+  .footer-links { flex-direction: column; width: 100%; align-items: center; }
+  .footer-link { width: fit-content; justify-content: center; }
+}

@@ -25,21 +25,21 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 
   <!-- ===== 站点样式 ===== -->
+  <link rel="stylesheet" href="./dist/theme.css">
   <link rel="stylesheet" href="./css/style.css">
 
   <!--
     主题闪烁防护：在样式表加载后、页面渲染前同步已保存的主题。
-    与 js/fab-button.js 中的主题初始化保持一致，避免深色模式用户看到白屏闪烁。
+    与 fab-button.js 中的主题初始化保持一致，避免深色模式用户看到白屏闪烁。
   -->
   <script>
     (function () {
-      try {
-        var saved = localStorage.getItem('theme');
-        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.setAttribute('theme', saved || (prefersDark ? 'night' : 'day'));
-      } catch (e) {
-        document.documentElement.setAttribute('theme', 'day');
-      }
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) { /* 存储不可用时忽略 */ }
+      var prefersDark = false;
+      try { prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { /* 忽略 */ }
+      var valid = saved === 'night' || saved === 'day';
+      document.documentElement.setAttribute('theme', valid ? saved : (prefersDark ? 'night' : 'day'));
     })();
   </script>
 </head>
@@ -227,7 +227,7 @@
     <section id="projects" class="section" aria-labelledby="projects-title">
       <div class="card">
         <h2 id="projects-title">所有项目</h2>
-
+<!--
         <article class="project-card">
           <img
             src="./imgs/nprepo.png"
@@ -250,13 +250,13 @@
             </div>
           </div>
         </article>
-        
+        -->
         <article class="project-card">
           <div class="project-content">
             <h3>工具</h3>
             <p>搭建的一些Tool站</p>
             <div class="project-links">
-              <a href="https://apple.haonp.top/Tools/iPAVersion.html" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i> iPA最低系统检测</a>
+              <a href="https://apple.haonp.top/" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i> Apple Tools</a>
               <a href="https://bili.haonp.top" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i> Bili等级计算器</a>
               <a href="https://festival.haonp.top" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i> 节日倒计时</a>
             </div>
@@ -283,15 +283,15 @@
 
   <!-- ======================================================================
        悬浮操作按钮（FAB）
-       扩展新功能：添加 .fab 与 data-fab-action="xxx"，并在 js/fab-button.js 注册同名动作
+       扩展新功能：添加 .fab 与 data-fab-action="xxx"，并在 fab-button.js 注册同名动作
        ====================================================================== -->
-  <button class="fab back-to-top" type="button" data-fab-action="top" aria-label="返回顶部">
-    <span class="fab-icon" aria-hidden="true">↑</span>
-  </button>
+  <button class="fab back-to-top" type="button" data-fab-action="top" aria-label="滑动到底部" title="滑动到底部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="fab-icon" d="M12 5v14m0 0l-6-6m6 6l6-6"/></svg>
+</button>
 
-  <button class="fab theme-toggle" type="button" data-fab-action="theme" aria-label="切换主题" aria-pressed="false">
-    <i class="fa-solid fa-sun fab-icon" id="theme-icon" aria-hidden="true"></i>
-  </button>
+  <button class="fab theme-toggle" type="button" data-fab-action="theme" aria-label="切换到夜间主题" aria-pressed="false" title="切换到夜间主题">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+</button>
 
   <!-- ======================================================================
        页脚：波浪装饰、站点标识、计时器与备案信息
@@ -353,6 +353,6 @@
 
   <!-- 交互脚本：script.js 负责导航/打字机/计时器，fab-button.js 负责悬浮按钮 -->
   <script src="./js/script.js" defer></script>
-  <script src="./js/fab-button.js" defer></script>
+  <script src="./dist/fab-button.js" defer></script>
 </body>
 </html>

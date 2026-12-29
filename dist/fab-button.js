@@ -4,6 +4,7 @@
  * 采用「动作注册表 + data-fab-action 事件委托」模式：
  * 新增功能只需在 HTML 中添加 <button class="fab" data-fab-action="xxx">，
  * 并在 FAB_ACTIONS 中注册同名处理函数，无需改动事件绑定代码。
+ * 图标沿用本站原有的 SVG 图形。
  */
 (() => {
   'use strict';
@@ -14,6 +15,19 @@
   const THEME_STORAGE_KEY = 'theme';
   /** @type {number} 判定为「位于页面顶部」的滚动阈值（像素） */
   const TOP_THRESHOLD = 10;
+
+  /** 返回顶部 / 滑到底部的 SVG 箭头路径 */
+  const ARROW_UP = 'M12 19V5m0 0l-6 6m6-6l6 6';
+  const ARROW_DOWN = 'M12 5v14m0 0l-6-6m6 6l6-6';
+
+  /** 系统「深色模式」媒体查询，同时用于初始化与实时跟随 */
+  const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+  /** 系统「减少动态效果」偏好 */
+  const reducedMotionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /** 主题切换按钮的 SVG 图标（沿用原有样式） */
+  const ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>';
 
   /* ========================================================================
      本地存储工具：隐私模式或禁用 Cookie 时可能抛异常，统一降级为内存读写
@@ -52,7 +66,7 @@
   };
 
   /**
-   * 同步主题切换按钮的图标与无障碍状态。
+   * 同步主题切换按钮的 SVG 图标与无障碍状态。
    * @param {boolean} isNight - 当前是否为夜间主题
    * @returns {void}
    */
@@ -60,13 +74,10 @@
     const btn = document.querySelector('[data-fab-action="theme"]');
     if (!btn) return;
 
-    const icon = btn.querySelector('#theme-icon');
-    if (icon) {
-      icon.classList.toggle('fa-moon', isNight);
-      icon.classList.toggle('fa-sun', !isNight);
-    }
+    btn.innerHTML = isNight ? ICON_SUN : ICON_MOON;
     btn.setAttribute('aria-pressed', String(isNight));
     btn.setAttribute('aria-label', isNight ? '切换到日间主题' : '切换到夜间主题');
+    btn.title = isNight ? '切换到日间主题' : '切换到夜间主题';
   }
 
   /* ========================================================================
@@ -79,9 +90,13 @@
      */
     top() {
       const isTop = window.scrollY < TOP_THRESHOLD;
+      const maxScroll = Math.max(
+        document.body ? document.body.scrollHeight : 0,
+        html.scrollHeight
+      );
       window.scrollTo({
-        top: isTop ? document.body.scrollHeight : 0,
-        behavior: 'smooth'
+        top: isTop ? maxScroll : 0,
+        behavior: reducedMotionMedia.matches ? 'auto' : 'smooth'
       });
     },
 
@@ -95,14 +110,6 @@
       html.setAttribute('theme', nextTheme);
       syncThemeButton(nextTheme === 'night');
       store.set(THEME_STORAGE_KEY, nextTheme);
-    },
-
-    /**
-     * 扩展示例：保留占位动作，便于按同一模式继续添加新按钮。
-     * @returns {void}
-     */
-    download() {
-      console.info('[FAB] 已触发 download 动作，可在此编写具体逻辑。');
     }
   };
 
@@ -112,29 +119,31 @@
 
   /**
    * 读取已保存主题，缺省时跟随系统「深色模式」偏好。
-   * 与 index.html <head> 中的防闪烁脚本逻辑保持一致。
    * @returns {void}
    */
   function initTheme() {
     const saved = store.get(THEME_STORAGE_KEY);
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initial = saved === 'night' || saved === 'day' ? saved : (prefersDark ? 'night' : 'day');
+    const initial = saved === 'night' || saved === 'day' ? saved : (darkMedia.matches ? 'night' : 'day');
 
     html.setAttribute('theme', initial);
     syncThemeButton(initial === 'night');
 
     // 用户未手动选择过时，实时跟随系统外观变化
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    mediaQuery.addEventListener('change', (event) => {
+    const onSystemThemeChange = (event) => {
       if (store.get(THEME_STORAGE_KEY)) return;
       const next = event.matches ? 'night' : 'day';
       html.setAttribute('theme', next);
       syncThemeButton(next === 'night');
-    });
+    };
+    if (typeof darkMedia.addEventListener === 'function') {
+      darkMedia.addEventListener('change', onSystemThemeChange);
+    } else {
+      darkMedia.addListener(onSystemThemeChange);
+    }
   }
 
   /**
-   * 监听滚动，动态切换「返回顶部 / 滑到底部」按钮的箭头与无障碍标签。
+   * 监听滚动，动态切换「返回顶部 / 滑到底部」按钮的 SVG 箭头与无障碍标签。
    * @returns {void}
    */
   function initBackToTopIcon() {
@@ -146,8 +155,10 @@
 
     function toggleIcon() {
       const isTop = window.scrollY < TOP_THRESHOLD;
-      if (icon) icon.textContent = isTop ? '↓' : '↑';
-      topBtn.setAttribute('aria-label', isTop ? '滑动到底部' : '返回顶部');
+      if (icon) icon.setAttribute('d', isTop ? ARROW_DOWN : ARROW_UP);
+      const label = isTop ? '滑动到底部' : '返回顶部';
+      topBtn.setAttribute('aria-label', label);
+      topBtn.title = label;
     }
 
     toggleIcon();
@@ -167,6 +178,7 @@
    */
   function bindFabActions() {
     document.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
       const btn = event.target.closest('.fab[data-fab-action]');
       if (!btn) return;
 
